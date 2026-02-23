@@ -1,0 +1,106 @@
+<swiper
+ *ngIf="banners.length"
+ [slidesPerView]="1"
+  [loop]="true"
+  [pagination]="{ clickable: true }"
+  [navigation]="true"
+  [autoplay]="{ delay: 3000, disableOnInteraction: false  }"
+  [effect]="'fade'"
+  class="banner-swiper"
+>
+    <ng-template swiperSlide *ngFor="let banner of banners">
+        <div class="banner-slide">
+            <img [src] = "banner.image">
+
+            <div class="banner-overlay">
+                <h1>{{ banner.title }}</h1>
+                <p> {{ banner.subtitle}}</p>
+            </div>
+        </div>
+    </ng-template>
+</swiper>
+
+<app-category></app-category>
+
+<div class="filter-bar">
+    <!-- price filter -->
+    <div class="price-slider">
+        <label>Price: ₹0 – ₹{{ priceRange }}</label>
+        <input type="range" min="0" [max]="DEFAULT_MAX" [(ngModel)]="priceRange" (input)="applyFilters()" />
+    </div>
+
+    <!-- Sort filter -->
+     <select class="sort-dropdown"  [(ngModel)]="sortBy" (change)="applyFilters()">
+        <option value="">Sort by</option>
+        <option value="priceAsc">Price: Low to High</option>
+        <option value="priceDesc">Price: High to Low</option>
+        <option value="nameAsc">Name: A → Z</option>
+        <option value="nameDesc">Name: Z → A</option>
+     </select>
+
+     <!-- Clear -->
+      <button class="clear-btn" (click)="clearFilters()">Clear</button>
+</div>
+
+<div class="container my-4">
+    <h2>Products</h2>
+    <div class="products-grid">
+        <div class="product-card" *ngFor="let product of filteredProducts">
+            <div class="image-wrapper" (click)="openProduct(product)">
+                    <img [src]="product.image"  [alt]="product.name">
+            </div>
+            <div class="card-body">
+                <h4 class="product-title">{{ product.name }}</h4>
+                <div class="unit">{{ product.weight }}</div>
+                <div class="price">₹ {{ product.price }}</div>
+                
+                <div class="cart-actions">
+                    <button *ngIf="getQty(product) === 0"
+                    class="add-btn" (click)="addToCart(product)">Add</button>
+                    <div
+                        *ngIf="getQty(product) > 0"
+                        class="qty-controls">
+    
+                        <button class="qty-btn" (click)="decrease(product)">−</button>
+    
+                        <span class="qty">{{ getQty(product) }}</span>
+    
+                        <button class="qty-btn" (click)="increase(product)">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+     <div class="modal-backdrop" *ngIf="showModal" (click)="closeModal()"></div>
+
+     <div class="product-modal" *ngIf="showModal">
+        <button class="close-btn" (click)="closeModal()">×</button>
+
+        <img [src]="selectedProduct?.image">
+
+        <h3>{{ selectedProduct?.name }}</h3>
+        <p class="price">{{ selectedProduct?.price }}</p>
+        <p class="weight">{{ selectedProduct?.weight }}</p>
+
+        <p class="desc">
+            {{ selectedProduct?.desc }}
+        </p>
+
+        <div class="cart-actions" *ngIf="selectedProduct">
+                    <button *ngIf="getQty(selectedProduct) === 0"
+                    class="add-btn-modal" (click)="addToCart(selectedProduct)">Add</button>
+                    <div
+                        *ngIf="getQty(selectedProduct) > 0"
+                        class="qty-controls">
+    
+                        <button class="qty-btn" (click)="decrease(selectedProduct)">−</button>
+    
+                        <span class="qty">{{ getQty(selectedProduct) }}</span>
+    
+                        <button class="qty-btn" (click)="increase(selectedProduct)">+</button>
+                    </div>
+                </div>
+     </div>
+</div>

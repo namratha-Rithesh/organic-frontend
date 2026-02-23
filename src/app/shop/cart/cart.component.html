@@ -1,0 +1,48 @@
+<div class="container">
+  <h2>Your Organic Basket</h2>
+
+  <!-- Empty cart -->
+  <div class="empty-cart" *ngIf="cartItems.length === 0">
+    Cart is empty 🛒
+  </div>
+
+  <!-- Header -->
+  <div class="heading" *ngIf="cartItems.length > 0">
+    <span>Items</span>
+    <span>Quantity</span>
+    <span>Sub-total</span>
+  </div>
+
+  <!-- Cart rows -->
+  <div class="cart-row" *ngFor="let item of cartItems">
+    
+    <!-- Item info -->
+    <div class="item-info">
+      <img [src]="item.image" />
+      <div class="details">
+        <h4>{{ item.name }}</h4>
+        <p>₹ {{ item.price }}</p>
+        <button class="remove" (click)="remove(item.id)">Delete</button>
+      </div>
+    </div>
+
+    <!-- Quantity -->
+    <div class="qty">
+      <button (click)="changeQty(item.id, item.quantity - 1)">−</button>
+      <span>{{ item.quantity }}</span>
+      <button (click)="changeQty(item.id, item.quantity + 1)">+</button>
+    </div>
+
+    <!-- Subtotal -->
+    <div class="subtotal">
+      ₹ {{ item.price * item.quantity }}
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="cart-footer" *ngIf="cartItems.length > 0">
+    <h3>Subtotal: ₹ {{ total }}</h3>
+    <button class="checkout-btn" routerLink="/checkout">Checkout</button>
+  </div>
+</div>

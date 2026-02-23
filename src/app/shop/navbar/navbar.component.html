@@ -1,0 +1,25 @@
+<nav class="navbar">
+  <div class="nav-items">
+
+    <div class="navbar-brand" routerLink="/productList/all">
+      <img src="assets/logo.png" alt="Organic Logo">
+      <span class="brand-text">Organic</span>
+    </div>
+
+    <!-- Search -->
+
+     <div class="search-box second-container">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search products..." [(ngModel)]="searchText" (input)="onSearch()">
+      <button *ngIf="searchText" class="clear-btn" (click)="clearSearch()">✕</button>
+     </div>
+
+    <div class="actions">
+      <button class="cart-btn" routerLink="/cart">🛒 Cart 
+        <span class="badge" *ngIf="cartCount > 0">{{cartCount}}</span>
+      </button>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+
+  </div>
+</nav>

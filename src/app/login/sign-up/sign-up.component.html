@@ -1,0 +1,47 @@
+<div class="login-wrapper">
+    <form [formGroup]="signUpForm" (ngSubmit)="submit()" class="login-card">
+
+    <div class="brand">
+      <img src="assets/logo.png" alt="Organic">
+      <h2>Organic</h2>
+      <p>Fresh • Healthy • Natural</p>
+    </div>
+
+    <h3>Create Account</h3>
+    <p class="subtitle">Join us for fresh organic shopping</p>
+    
+    <!-- Input -->
+    <input type="text" formControlName="name" placeholder="Full Name">
+    <small *ngIf="signUpForm.get('name')?.touched && signUpForm.get('name')?.errors?.['required']">
+        Name is required
+    </small>
+
+    <input type="email" formControlName="email" placeholder="email"/>
+    <small *ngIf="signUpForm.get('email')?.touched && signUpForm.get('email')?.errors?.['email']">
+        Enter valid email
+    </small>
+
+    <input type="password" formControlName="password" placeholder="password"/>
+    <small *ngIf="signUpForm.get('password')?.touched && signUpForm.get('password')?.errors?.['minlength']">
+        Minimum 6 characters
+    </small>
+
+    <input type="password" placeholder="Confirm Password" formControlName="confirmPassword">
+    <small *ngIf="signUpForm.get('confirmPassword')?.touched && signUpForm.errors?.['mismatch']">
+      Passwords do not match
+    </small>
+
+    <button type="submit" class="login-btn" [disabled]="loading">
+        <span *ngIf="!loading">Creating...</span>
+        <span *ngIf="loading" class="spinner"></span>
+    </button>
+
+    <div class="error" *ngIf="errorMsg">
+        {{ errorMsg }}
+    </div>
+
+    <div class="links">
+      <a routerLink="/auth/login">Already have an account? Login</a>
+    </div>
+    </form>
+</div>

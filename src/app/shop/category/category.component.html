@@ -1,0 +1,7 @@
+<div class="category-bar">
+    <button *ngFor="let category of categories" 
+    [routerLink]="['/productList', category.id]"
+    routerLinkActive="active">
+    {{category.name}}
+    </button>
+</div>

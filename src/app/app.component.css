@@ -1,0 +1,19 @@
+.toast-success {
+  background-color: #038231 !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Force bottom-center positioning (override Bootstrap) */
+.toast-container.toast-bottom-center {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%);
+  bottom: 120px !important; /* adjust height here */
+}
+
+body{
+  overflow-x: hidden;
+}

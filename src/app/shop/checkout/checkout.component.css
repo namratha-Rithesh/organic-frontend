@@ -1,0 +1,150 @@
+.checkout-container{
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    width: 80%;
+    margin:0 auto;
+}
+
+.checkout-form, .order-summary{
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    margin-top:20px;
+}
+
+input{
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 10px;
+}
+
+.place-order-btn{
+    width: 30%;
+    border: 1px solid #038231;
+    background: #fff;
+    color: #038231;
+    font-weight: 600;
+    padding: 6px 0;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.place-order-btn:hover {
+  background: #038231;
+  color: #fff;
+}
+
+@media (max-width:767px) {
+    .checkout-container{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding: 12px;
+        gap: 16px;
+    }
+
+    .checkout-form,
+  .order-summary {
+    margin-top: 0;
+    padding: 16px;
+  }
+
+  h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  /* Inputs */
+  input {
+    font-size: 14px;
+    padding: 12px;
+    border-radius: 6px;
+  }
+
+  .order-item{
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  hr {
+    margin: 12px 0;
+  }
+
+  .order-total{
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+  }
+
+  .place-order-btn{
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 6px;
+    position: sticky;
+    bottom: 12px;
+    background: #038231;
+    color: #fff;
+  }
+
+  .place-order-btn:hover {
+    background: #026c29;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+
+  .checkout-container {
+    width: 92%;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 24px;
+    margin-top: 10px;
+  }
+
+  .checkout-form,
+  .order-summary {
+    padding: 24px;
+    border-radius: 10px;
+  }
+
+  h3 {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+
+  /* Inputs */
+  input {
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 6px;
+  }
+
+  /* Order items */
+  .order-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .order-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    margin-top: 12px;
+  }
+
+  /* Button */
+  .place-order-btn {
+    width: 60%;
+    padding: 10px 0;
+    font-size: 16px;
+    border-radius: 6px;
+    margin-top: 16px;
+  }
+}
